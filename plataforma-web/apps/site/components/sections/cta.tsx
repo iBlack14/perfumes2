@@ -13,7 +13,7 @@ export function CtaSection({ data }: { data: SectionDataMap["cta"] }) {
           aria-hidden
         />
         <span
-          className="pointer-events-none absolute -bottom-20 right-0 select-none font-display text-[22vw] leading-none text-surface/[0.04]"
+          className="pointer-events-none absolute -bottom-12 right-0 select-none font-display text-[clamp(7rem,12vw,12rem)] leading-none text-surface/[0.04]"
           aria-hidden
         >
           F

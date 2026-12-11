@@ -62,12 +62,12 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             : "border-transparent bg-surface/60 backdrop-blur-sm",
         )}
       >
-        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4 md:py-5">
+        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4 lg:py-5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="-ml-2 inline-flex h-10 w-10 items-center justify-center md:hidden"
+              className="-ml-2 inline-flex h-10 w-10 items-center justify-center lg:hidden"
               aria-label="Abrir menú"
               aria-expanded={open}
             >
@@ -75,7 +75,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             </button>
             <Link
               href="/"
-              className="group flex h-[58px] w-[58px] items-center justify-center md:h-[68px] md:w-[68px]"
+              className="group flex h-[58px] w-[58px] items-center justify-center lg:h-[68px] lg:w-[68px]"
               aria-label={settings.brand.name}
             >
               <Image
@@ -89,7 +89,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+          <nav className="hidden items-center gap-5 lg:gap-7 xl:gap-8 lg:flex" aria-label="Navegación principal">
             {nav.map((item) => {
               const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
               return (
@@ -136,7 +136,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
 
       <div
         className={clsx(
-          "fixed inset-0 z-[70] transition-[opacity,visibility] duration-500 md:hidden",
+          "fixed inset-0 z-[70] transition-[opacity,visibility] duration-500 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
         aria-hidden={!open}

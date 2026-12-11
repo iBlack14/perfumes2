@@ -136,7 +136,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
       <div className="overflow-hidden border-t border-line">
         <p
-          className="shell select-none whitespace-nowrap py-6 font-display text-[16vw] uppercase leading-[0.8] tracking-[0.06em] text-ink/[0.055]"
+          className="shell select-none whitespace-nowrap py-6 font-display text-[clamp(4rem,10vw,9rem)] uppercase leading-[0.8] tracking-[0.06em] text-ink/[0.055]"
           aria-hidden
         >
           {settings.brand.name}
