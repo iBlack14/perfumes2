@@ -62,7 +62,7 @@ export function ProductCard({
 
   return (
     <article className="product-card group relative flex h-full flex-col">
-      <div className="product-frame relative">
+      <div className="product-frame relative lg:aspect-square">
         <Link
           href={`/producto/${product.slug}`}
           className="absolute inset-0 z-10"
@@ -113,7 +113,7 @@ export function ProductCard({
             type="button"
             onClick={handleAdd}
             className={clsx(
-              "absolute bottom-3 right-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
+              "absolute bottom-3 right-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 lg:h-9 lg:w-9",
               added
                 ? "bg-sage text-white"
                 : "bg-surface/90 text-ink backdrop-blur hover:bg-ink hover:text-surface",
@@ -125,7 +125,7 @@ export function ProductCard({
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col pt-4">
+      <div className="flex flex-1 flex-col pt-4 lg:pt-3">
         <div className="flex items-start justify-between gap-3">
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
             {product.brand.name}
@@ -135,7 +135,7 @@ export function ProductCard({
           </span>
         </div>
 
-        <h3 className="mt-1.5 font-display text-[1.02rem] leading-snug tracking-tight">
+        <h3 className="mt-1.5 font-display text-[1.02rem] leading-snug tracking-tight lg:mt-1 lg:text-[0.94rem]">
           <Link href={`/producto/${product.slug}`} className="transition-opacity hover:opacity-70">
             {product.name}
           </Link>

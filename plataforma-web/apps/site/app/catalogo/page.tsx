@@ -55,18 +55,18 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
   return (
     <>
       <section className="border-b border-line">
-        <div className="shell pb-10 pt-12 md:pb-14 md:pt-16">
+        <div className="shell pb-10 pt-12 md:pb-14 md:pt-16 lg:pb-8 lg:pt-9">
           <div className="flex items-center justify-between gap-4">
             <span className="eyebrow">Catálogo</span>
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
               {settingsPayload.stats.products} fragancias · {settingsPayload.stats.brands} casas
             </span>
           </div>
-          <div className="mt-5 grid gap-5 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-            <h1 className="display-lg max-w-[14ch]">
+          <div className="mt-5 grid gap-5 md:grid-cols-[1.2fr_0.8fr] md:items-end lg:mt-3 lg:gap-4">
+            <h1 className="display-lg max-w-[14ch] lg:text-[clamp(2.1rem,3.2vw,3.4rem)]">
               Encuentra tu <span className="italic-accent">firma.</span>
             </h1>
-            <p className="lede md:pb-1">
+            <p className="lede md:pb-1 lg:text-base lg:leading-7">
               Explora por género, casa o disponibilidad. Si dudas entre dos, escríbenos y te orientamos.
             </p>
           </div>

@@ -10,7 +10,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface-deep">
+      <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface-deep lg:aspect-square">
         <div className="absolute inset-5 border border-ink/[0.06]" aria-hidden />
         {gallery[active] ? (
           <Image
@@ -28,7 +28,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
           </div>
         )}
         <span className="absolute bottom-4 left-4 text-[9px] font-semibold uppercase tracking-[0.22em] text-ink/35">
-          Archivo Fragnifique
+          Oasis Perfúm
         </span>
       </div>
 

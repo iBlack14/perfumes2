@@ -113,12 +113,12 @@ export type SiteSettings = z.infer<typeof settingsSchema>;
 
 export const defaultSettings: SiteSettings = {
   brand: {
-    name: "Fragnifique",
+    name: "Oasis Perfúm",
     tagline: "Archivo olfativo contemporaneo",
     description:
       "Perfumeria de autor. Fragancias arabes y de disenador seleccionadas una a una, con asesoria personal para encontrar tu firma.",
-    logo: "",
-    favicon: "",
+    logo: "/oasis-perfum.webp",
+    favicon: "/oasis-icon.png",
   },
   contact: {
     whatsapp: "",
@@ -130,7 +130,7 @@ export const defaultSettings: SiteSettings = {
   },
   social: { instagram: "", tiktok: "", facebook: "", pinterest: "" },
   seo: {
-    titleTemplate: "%s | Fragnifique",
+    titleTemplate: "%s | Oasis Perfúm",
     description:
       "Catalogo de perfumes arabes y de disenador en Peru. Descubre tu proxima firma olfativa con asesoria personal.",
     keywords: ["perfumes", "perfumes arabes", "perfumeria", "Lattafa", "Armaf", "Peru"],

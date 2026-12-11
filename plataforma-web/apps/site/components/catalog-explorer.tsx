@@ -163,9 +163,9 @@ export function CatalogExplorer({
   const hasMore = products.length < total;
 
   return (
-    <div className="shell pb-24">
+    <div className="shell pb-24 lg:pb-16">
       <div className="sticky top-[64px] z-30 -mx-1 border-y border-line bg-surface/92 px-1 py-3 backdrop-blur-md md:top-[76px]">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-4">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
               <Search
@@ -176,7 +176,7 @@ export function CatalogExplorer({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar por fragancia, marca o familia olfativa"
-                className="h-11 w-full border border-line bg-surface pl-10 pr-10 text-sm outline-none transition-colors focus:border-ink"
+                className="h-11 w-full border border-line bg-surface pl-10 pr-10 text-sm outline-none transition-colors focus:border-ink xl:h-10"
                 aria-label="Buscar fragancias"
               />
               {search ? (
@@ -206,7 +206,7 @@ export function CatalogExplorer({
 
           <div
             className={clsx(
-              "items-center justify-between gap-4 lg:flex",
+            "items-center justify-between gap-4 lg:flex xl:flex-1",
               filtersOpen ? "flex flex-col items-stretch" : "hidden",
             )}
           >
@@ -316,7 +316,7 @@ export function CatalogExplorer({
       ) : (
         <div
           className={clsx(
-            "mt-6 grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4",
+            "mt-6 grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4",
             loading && products.length > 0 ? "opacity-60" : "opacity-100",
           )}
         >
@@ -340,7 +340,7 @@ export function CatalogExplorer({
       ) : null}
 
       {loading && products.length === 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
             <div key={index} className="animate-pulse">
               <div className="aspect-[4/5] bg-surface-deep" />

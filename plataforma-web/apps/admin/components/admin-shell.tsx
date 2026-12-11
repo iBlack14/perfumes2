@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
@@ -95,9 +96,14 @@ export function AdminShell({ user, children }: { user: SessionUser; children: Re
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="border-b border-white/10 px-5 py-5">
-        <Link href="/" className="block">
-          <p className="font-display text-[1.05rem] uppercase tracking-[0.24em] text-white">Fragnifique</p>
-          <p className="mt-1 text-[8px] uppercase tracking-[0.34em] text-white/40">Panel administrativo</p>
+        <Link href="/" className="flex items-center gap-3">
+          <span className="shrink-0 bg-surface p-1">
+            <Image src="/oasis-perfum.webp" alt="Oasis Perfúm" width={48} height={48} className="h-12 w-12 object-contain" />
+          </span>
+          <span>
+            <span className="block font-display text-sm text-white">Oasis Perfúm</span>
+            <span className="mt-1 block text-[8px] uppercase tracking-[0.25em] text-white/40">Panel administrativo</span>
+          </span>
         </Link>
       </div>
 
@@ -209,7 +215,7 @@ export function AdminShell({ user, children }: { user: SessionUser; children: Re
           >
             <Menu className="h-4 w-4" />
           </button>
-          <span className="font-display text-sm uppercase tracking-[0.22em]">Fragnifique</span>
+          <Image src="/oasis-perfum.webp" alt="Oasis Perfúm" width={42} height={42} className="h-[42px] w-[42px] object-contain" />
           <a
             href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
             target="_blank"

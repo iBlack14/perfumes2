@@ -101,7 +101,7 @@ async function main() {
   await db.delete(settings);
 
   /* ------------------------------ Usuarios ------------------------------ */
-  const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@fragnifique.local").toLowerCase();
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@oasisperfum.local").toLowerCase();
   let adminPassword = process.env.SEED_ADMIN_PASSWORD || "";
   let generatedPassword = false;
   if (!adminPassword) {
@@ -249,12 +249,12 @@ async function main() {
     ...defaultSettings,
     brand: {
       ...defaultSettings.brand,
-      name: "Fragnifique",
-      tagline: "Archivo olfativo contemporáneo",
+      name: "Oasis Perfúm",
+      tagline: "Tu esencia, tu oasis",
       description:
         "Perfumería de autor en Perú. Fragancias árabes y de diseñador seleccionadas una a una, con asesoría personal para encontrar tu firma.",
-      logo: "",
-      favicon: "",
+      logo: "/oasis-perfum.webp",
+      favicon: "/oasis-icon.png",
     },
     contact: {
       ...defaultSettings.contact,
@@ -267,7 +267,7 @@ async function main() {
     },
     seo: {
       ...defaultSettings.seo,
-      titleTemplate: "%s | Fragnifique",
+      titleTemplate: "%s | Oasis Perfúm",
       description:
         "Catálogo de perfumes árabes y de diseñador en Perú. Descubre tu próxima firma olfativa con asesoría personal.",
       ogImage: heroImage,
@@ -336,12 +336,12 @@ async function main() {
         eyebrow: "El criterio",
         title: "Menos ruido. Más carácter.",
         paragraphs: [
-          "Un catálogo no debería sentirse como una bodega. Cada fragancia que entra a Fragnifique pasa por una pregunta simple: ¿tiene algo que decir?",
+          "Un catálogo no debería sentirse como una bodega. Cada fragancia que entra a Oasis Perfúm pasa por una pregunta simple: ¿tiene algo que decir?",
           "Seleccionamos por estela, evolución y personalidad. Después te ayudamos a encontrar la que se adapta a tu piel, tu clima y tu forma de habitar el día.",
         ],
         image: featuredWithIds[1]?.image ?? heroImage,
         quote: "El perfume no se elige con los ojos. Se elige con la memoria.",
-        signature: "Fragnifique",
+        signature: "Oasis Perfúm",
       },
     },
     {
@@ -379,7 +379,7 @@ async function main() {
     },
     {
       type: "testimonials",
-      data: { eyebrow: "Voces", title: "Lo que se dice de Fragnifique." },
+      data: { eyebrow: "Voces", title: "Lo que se dice de Oasis Perfúm." },
     },
     {
       type: "cta",
@@ -411,9 +411,9 @@ async function main() {
     slug: "nosotros",
     title: "Nosotros",
     status: "published",
-    seoTitle: "Nosotros | Fragnifique",
+    seoTitle: "Nosotros | Oasis Perfúm",
     seoDescription:
-      "Conoce el criterio curatorial de Fragnifique y cómo seleccionamos cada fragancia del catálogo.",
+      "Conoce el criterio curatorial de Oasis Perfúm y cómo seleccionamos cada fragancia del catálogo.",
   });
 
   const aboutContent = parseSectionData("richText", {
@@ -421,7 +421,7 @@ async function main() {
     blocks: [
       {
         type: "p",
-        text: "Fragnifique nace de una idea sencilla: elegir mejor, no elegir más. Reunimos fragancias árabes y de diseñador que tienen una identidad clara y una evolución interesante en piel.",
+        text: "Oasis Perfúm nace de una idea sencilla: elegir mejor, no elegir más. Reunimos fragancias árabes y de diseñador que tienen una identidad clara y una evolución interesante en piel.",
       },
       { type: "h2", text: "Cómo seleccionamos" },
       {

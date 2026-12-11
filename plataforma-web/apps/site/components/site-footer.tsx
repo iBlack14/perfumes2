@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon } from "@/components/social-icons";
 import type { SiteSettings } from "@atelier/shared";
@@ -24,9 +25,13 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="shell py-14 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_0.7fr_0.9fr]">
           <div className="space-y-5">
-            <p className="font-display text-2xl uppercase tracking-[0.22em] md:text-3xl">
-              {settings.brand.name}
-            </p>
+            <Image
+              src={settings.brand.logo || "/oasis-perfum.webp"}
+              alt={settings.brand.name || "Oasis Perfúm"}
+              width={112}
+              height={112}
+              className="h-28 w-28 object-contain"
+            />
             <p className="max-w-sm text-sm leading-relaxed text-ink-soft">{settings.brand.description}</p>
             {socials.length > 0 ? (
               <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2">

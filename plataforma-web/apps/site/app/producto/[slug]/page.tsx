@@ -92,12 +92,12 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
       </div>
 
-      <section className="shell grid gap-10 pb-16 pt-6 md:pb-24 lg:grid-cols-12 lg:gap-14 lg:pt-10">
-        <div className="lg:col-span-6 lg:sticky lg:top-28 lg:self-start">
+      <section className="shell grid gap-8 pb-16 pt-6 md:pb-24 lg:grid-cols-2 lg:gap-10 lg:pb-16 lg:pt-5 xl:gap-14">
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <ProductGallery images={product.images} name={product.name} />
         </div>
 
-        <div className="lg:col-span-5 lg:col-start-8">
+        <div>
           <Link
             href={`/catalogo?marca=${encodeURIComponent(product.brand.slug)}`}
             className="link-line text-[10.5px] font-semibold uppercase tracking-[0.2em] text-muted"
@@ -105,19 +105,19 @@ export default async function ProductPage({ params }: { params: Params }) {
             {product.brand.name}
           </Link>
 
-          <h1 className="display-lg mt-4 text-[clamp(2.2rem,4vw,3.6rem)]">{product.name}</h1>
+          <h1 className="display-lg mt-3 text-[clamp(2rem,3vw,3.15rem)] lg:mt-2">{product.name}</h1>
 
-          <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-muted">
+          <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-muted">
             {productMeta(product) || "Perfumería"}
           </p>
 
-          <div className="mt-6 border-y border-line py-6">
+          <div className="mt-5 border-y border-line py-5 lg:mt-4 lg:py-4">
             <ProductPurchase product={product} />
           </div>
 
-          <div className="mt-7">
+          <div className="mt-6 lg:mt-5">
             <h2 className="micro text-muted">Sobre esta fragancia</h2>
-            <p className="mt-3 whitespace-pre-line text-[14.5px] leading-relaxed text-ink-soft">
+            <p className="mt-2 whitespace-pre-line text-[13.5px] leading-relaxed text-ink-soft lg:text-[13px]">
               {product.description}
             </p>
           </div>

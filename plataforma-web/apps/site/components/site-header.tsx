@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import { InstagramIcon } from "@/components/social-icons";
@@ -72,13 +73,19 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             >
               <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <Link href="/" className="group flex flex-col leading-none" aria-label={settings.brand.name}>
-              <span className="font-display text-[1.15rem] uppercase tracking-[0.24em] md:text-[1.35rem] md:tracking-[0.3em]">
-                {settings.brand.name}
-              </span>
-              <span className="mt-1 hidden text-[8px] uppercase tracking-[0.42em] text-muted sm:block">
-                Perfumería de autor
-              </span>
+            <Link
+              href="/"
+              className="group flex h-[58px] w-[58px] items-center justify-center md:h-[68px] md:w-[68px]"
+              aria-label={settings.brand.name}
+            >
+              <Image
+                src={settings.brand.logo || "/oasis-perfum.webp"}
+                alt={settings.brand.name || "Oasis Perfúm"}
+                width={68}
+                height={68}
+                priority
+                className="h-full w-full object-contain"
+              />
             </Link>
           </div>
 
@@ -148,7 +155,13 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
           )}
         >
           <div className="flex items-center justify-between border-b border-line px-6 py-5">
-            <span className="font-display text-lg uppercase tracking-[0.24em]">{settings.brand.name}</span>
+            <Image
+              src={settings.brand.logo || "/oasis-perfum.webp"}
+              alt={settings.brand.name || "Oasis Perfúm"}
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
             <button
               type="button"
               onClick={() => setOpen(false)}

@@ -8,8 +8,8 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 
 export const metadata: Metadata = {
   title: {
-    default: "Panel · Fragnifique",
-    template: "%s · Panel Fragnifique",
+    default: "Panel · Oasis Perfúm",
+    template: "%s · Panel Oasis Perfúm",
   },
   robots: { index: false, follow: false, nocache: true },
 };

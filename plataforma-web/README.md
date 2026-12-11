@@ -1,6 +1,6 @@
-# Atelier Web Platform · Fragnifique
+# Atelier Web Platform · Oasis Perfúm
 
-Monorepo de tienda/catálogo con **sitio público**, **panel privado**, **API** y **base de datos compartida**. La instancia incluida es Fragnifique: 715 perfumes, 78 marcas, 3 categorías y contenido editorial administrable. La base técnica (`@atelier/*`) puede reutilizarse; el branding, los textos iniciales y la importación del catálogo son propios de esta instancia.
+Monorepo de tienda/catálogo con **sitio público**, **panel privado**, **API** y **base de datos compartida**. La instancia incluida es Oasis Perfúm: 715 perfumes, 78 marcas, 3 categorías y contenido editorial administrable. La base técnica (`@atelier/*`) puede reutilizarse; el branding, los textos iniciales y la importación del catálogo son propios de esta instancia.
 
 ## Arquitectura
 

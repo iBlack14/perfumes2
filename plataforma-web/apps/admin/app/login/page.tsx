@@ -55,7 +55,7 @@ function LoginForm() {
             required
             autoComplete="username"
             className="admin-input pl-10"
-            placeholder="admin@fragnifique.local"
+            placeholder="admin@oasisperfum.local"
           />
         </div>
       </div>

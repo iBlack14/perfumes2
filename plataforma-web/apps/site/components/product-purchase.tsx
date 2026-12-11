@@ -53,7 +53,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
   return (
     <div>
       <div className="flex items-baseline gap-3">
-        <p className="font-display text-3xl tracking-tight">{formatPrice(price)}</p>
+        <p className="font-display text-3xl tracking-tight lg:text-2xl">{formatPrice(price)}</p>
         {available ? (
           <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-sage">
             <span className="h-1.5 w-1.5 rounded-full bg-sage" />
@@ -68,7 +68,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
       </div>
 
       {product.variants.length > 0 ? (
-        <fieldset className="mt-7">
+        <fieldset className="mt-7 lg:mt-4">
           <legend className="field-label">Presentación</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {product.variants.map((variant) => {
@@ -83,7 +83,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
                   }}
                   disabled={disabled}
                   className={clsx(
-                    "border px-4 py-2.5 text-left text-[11px] transition-colors",
+                    "border px-4 py-2.5 text-left text-[11px] transition-colors lg:px-3 lg:py-2",
                     variant.id === variantId
                       ? "border-ink bg-ink text-surface"
                       : "border-line hover:border-ink/40",
@@ -103,8 +103,8 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
       ) : null}
 
       {available ? (
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <div className="inline-flex h-12 items-center justify-between border border-line px-2 sm:w-32">
+        <div className="mt-7 grid grid-cols-[7rem_minmax(0,1fr)] gap-2 lg:mt-4 xl:grid-cols-[7rem_minmax(0,1fr)_9rem]">
+          <div className="inline-flex h-12 items-center justify-between border border-line px-2 lg:h-11">
             <button
               type="button"
               onClick={() => setQuantity((value) => Math.max(1, value - 1))}
@@ -128,7 +128,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
             </button>
           </div>
 
-          <button type="button" onClick={() => addToCart(false)} className="btn btn-ink h-12 flex-1">
+          <button type="button" onClick={() => addToCart(false)} className="btn btn-ink h-12 min-w-0 px-3 lg:h-11 lg:text-[10px]">
             {added ? (
               <>
                 <Check className="h-4 w-4" /> Añadido
@@ -140,12 +140,12 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
             )}
           </button>
 
-          <button type="button" onClick={() => addToCart(true)} className="btn btn-ghost h-12 sm:w-44">
+          <button type="button" onClick={() => addToCart(true)} className="btn btn-ghost col-span-2 h-12 lg:h-11 xl:col-span-1">
             Comprar ahora
           </button>
         </div>
       ) : (
-        <div className="mt-7 space-y-3">
+        <div className="mt-7 space-y-3 lg:mt-4">
           <Link href={`/contacto?producto=${encodeURIComponent(product.slug)}`} className="btn btn-ink w-full">
             Consultar disponibilidad
           </Link>
@@ -157,7 +157,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
         </div>
       )}
 
-      <ul className="mt-8 space-y-2 border-t border-line pt-5 text-[11px] text-muted">
+      <ul className="mt-8 space-y-2 border-t border-line pt-5 text-[11px] text-muted lg:mt-4 lg:space-y-1 lg:pt-3 lg:text-[10px]">
         <li>Asesoría personal antes y después de tu compra.</li>
         <li>Coordinamos pago y entrega por el canal que prefieras.</li>
         <li>Producto original, sellado y con stock verificado.</li>

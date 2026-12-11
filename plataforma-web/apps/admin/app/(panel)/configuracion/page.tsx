@@ -10,7 +10,22 @@ export default async function SettingsPage() {
     const data = await apiServer<{ data: SiteSettings; draftData: SiteSettings | null; hasDraft: boolean }>(
       "/api/admin/content/settings",
     );
-    return <SettingsForm initialSettings={data.draftData ?? data.data} hasDraft={data.hasDraft} />;
+    const currentSettings = data.draftData ?? data.data;
+    const isLegacyBrand = currentSettings.brand.name === "Fragnifique";
+    const initialSettings: SiteSettings = {
+      ...currentSettings,
+      brand: {
+        ...currentSettings.brand,
+        name: isLegacyBrand ? "Oasis Perfúm" : currentSettings.brand.name,
+        logo: currentSettings.brand.logo || "/oasis-perfum.webp",
+        favicon: currentSettings.brand.favicon || "/oasis-icon.png",
+      },
+      seo: {
+        ...currentSettings.seo,
+        titleTemplate: currentSettings.seo.titleTemplate.replaceAll("Fragnifique", "Oasis Perfúm"),
+      },
+    };
+    return <SettingsForm initialSettings={initialSettings} hasDraft={data.hasDraft} />;
   } catch (error) {
     return (
       <div className="space-y-6">

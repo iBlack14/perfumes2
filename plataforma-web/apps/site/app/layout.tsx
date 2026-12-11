@@ -41,7 +41,18 @@ const FALLBACK: SitePayload = {
 
 async function safeSite(): Promise<SitePayload> {
   try {
-    return await getSitePayload();
+    const payload = await getSitePayload();
+    return {
+      ...payload,
+      settings: {
+        ...payload.settings,
+        brand: {
+          ...payload.settings.brand,
+          logo: payload.settings.brand.logo || "/oasis-perfum.webp",
+          favicon: payload.settings.brand.favicon || "/oasis-icon.png",
+        },
+      },
+    };
   } catch (error) {
     unstable_rethrow(error);
     console.error("[site] no se pudo cargar la configuracion", error);
@@ -64,6 +75,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings.seo.description,
     keywords: settings.seo.keywords,
     applicationName: settings.brand.name,
+    icons: { icon: settings.brand.favicon || "/icon.png", apple: settings.brand.favicon || "/icon.png" },
     openGraph: {
       type: "website",
       locale: "es_PE",

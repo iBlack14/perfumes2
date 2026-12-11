@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function AuthShell({
   title,
@@ -21,8 +22,15 @@ export function AuthShell({
           aria-hidden
         />
         <div className="relative">
-          <p className="font-display text-[1.05rem] uppercase tracking-[0.3em]">Fragnifique</p>
-          <p className="mt-1 text-[8px] uppercase tracking-[0.4em] text-white/40">Panel administrativo</p>
+          <div className="flex items-center gap-3">
+            <span className="bg-surface p-1">
+              <Image src="/oasis-perfum.webp" alt="Oasis Perfúm" width={52} height={52} className="h-[52px] w-[52px] object-contain" />
+            </span>
+            <span>
+              <span className="block font-display text-base">Oasis Perfúm</span>
+              <span className="mt-1 block text-[8px] uppercase tracking-[0.32em] text-white/40">Panel administrativo</span>
+            </span>
+          </div>
         </div>
 
         <div className="relative max-w-md">
@@ -45,8 +53,9 @@ export function AuthShell({
       <main className="flex items-center justify-center px-5 py-12 sm:px-10">
         <div className="w-full max-w-sm">
           <div className="lg:hidden">
-            <Link href="/" className="font-display text-lg uppercase tracking-[0.24em]">
-              Fragnifique
+            <Link href="/" className="flex items-center gap-3 font-display text-lg">
+              <Image src="/oasis-perfum.webp" alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+              Oasis Perfúm
             </Link>
             <p className="mt-1 text-[8px] uppercase tracking-[0.32em] text-muted">Panel administrativo</p>
           </div>

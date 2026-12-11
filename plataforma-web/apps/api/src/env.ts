@@ -22,7 +22,7 @@ const envSchema = z.object({
     .transform((value) => value === "true"),
   SMTP_USER: z.string().optional().default(""),
   SMTP_PASS: z.string().optional().default(""),
-  SMTP_FROM: z.string().optional().default("Fragnifique <no-reply@fragnifique.local>"),
+  SMTP_FROM: z.string().optional().default("Oasis Perfúm <no-reply@oasisperfum.local>"),
 });
 
 export const env = envSchema.parse(process.env);

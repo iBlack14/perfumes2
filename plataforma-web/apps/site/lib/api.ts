@@ -6,6 +6,7 @@ import type {
   SitePayload,
 } from "@atelier/shared";
 import { connection } from "next/server";
+import { replaceLegacyBrand } from "@/lib/brand";
 
 const API_BASE = (process.env.API_INTERNAL_URL || "http://127.0.0.1:4000").replace(/\/$/, "");
 
@@ -90,11 +91,15 @@ function toQuery(params: Record<string, string | number | boolean | string[] | u
 }
 
 export function getSitePayload(): Promise<SitePayload> {
-  return apiFetch<SitePayload>("/api/site", { revalidate: 30, tags: ["site"] });
+  return apiFetch<SitePayload>("/api/site", { revalidate: 30, tags: ["site"] }).then((payload) =>
+    payload.settings.brand.name === "Fragnifique" ? replaceLegacyBrand(payload) : payload,
+  );
 }
 
 export function getPreviewPayload(token: string): Promise<SitePayload> {
-  return apiFetch<SitePayload>(`/api/preview/site${toQuery({ token })}`, { noStore: true });
+  return apiFetch<SitePayload>(`/api/preview/site${toQuery({ token })}`, { noStore: true }).then((payload) =>
+    payload.settings.brand.name === "Fragnifique" ? replaceLegacyBrand(payload) : payload,
+  );
 }
 
 export function getProducts(query: ProductQuery = {}): Promise<Paginated<PublicProduct>> {
@@ -157,7 +162,7 @@ export function getPage(slug: string): Promise<PagePayload | null> {
   return apiFetch<PagePayload>(`/api/pages/${encodeURIComponent(slug)}`, {
     revalidate: 30,
     tags: ["site"],
-  }).catch((error) => {
+  }).then((page) => (page ? replaceLegacyBrand(page) : page)).catch((error) => {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   });
