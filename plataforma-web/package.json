@@ -8,7 +8,7 @@
     "node": ">=20.9"
   },
   "scripts": {
-    "dev": "concurrently -n api,site,admin -c magenta,cyan,yellow \"pnpm --filter @atelier/api dev\" \"pnpm run dev:site\" \"pnpm run dev:admin\"",
+    "dev": "concurrently --raw -n api,site,admin -c magenta,cyan,yellow \"pnpm --filter @atelier/api dev\" \"pnpm run dev:site\" \"pnpm run dev:admin\"",
     "dev:api": "pnpm --filter @atelier/api dev",
     "dev:site": "node scripts/wait-for-api.mjs && pnpm --filter @atelier/site dev",
     "dev:admin": "node scripts/wait-for-api.mjs && pnpm --filter @atelier/admin dev",

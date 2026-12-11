@@ -253,8 +253,10 @@ async function main() {
       tagline: "Tu esencia, tu oasis",
       description:
         "Perfumería de autor en Perú. Fragancias árabes y de diseñador seleccionadas una a una, con asesoría personal para encontrar tu firma.",
-      logo: "/oasis-perfum.webp",
-      favicon: "/oasis-icon.png",
+      // Las rutas /oasis-* están en /public y el schema solo permite media/uploads.
+      // En el sitio se usan como fallback visual cuando estos campos están vacíos.
+      logo: "",
+      favicon: "",
     },
     contact: {
       ...defaultSettings.contact,
