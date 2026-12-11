@@ -1,0 +1,33 @@
+{
+  "name": "@atelier/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atelier/db": "workspace:*",
+    "@atelier/shared": "workspace:*",
+    "@electric-sql/pglite": "0.6.3",
+    "@hono/node-server": "2.1.11",
+    "bcryptjs": "3.0.3",
+    "dotenv": "17.2.3",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.24",
+    "nodemailer": "10.6.5",
+    "postgres": "4.3.0",
+    "sharp": "0.34.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/nodemailer": "8.0.2",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "atelier-web-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma web reutilizable: sitio publico, panel administrativo y API con PostgreSQL.",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,site,admin -c magenta,cyan,yellow \"pnpm --filter @atelier/api dev\" \"pnpm run dev:site\" \"pnpm run dev:admin\"",
+    "dev:api": "pnpm --filter @atelier/api dev",
+    "dev:site": "node scripts/wait-for-api.mjs && pnpm --filter @atelier/site dev",
+    "dev:admin": "node scripts/wait-for-api.mjs && pnpm --filter @atelier/admin dev",
+    "build": "pnpm --filter @atelier/api build && pnpm --filter @atelier/site build && pnpm --filter @atelier/admin build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "db:generate": "pnpm --filter @atelier/db generate",
+    "db:migrate": "pnpm --filter @atelier/db migrate",
+    "db:studio": "pnpm --filter @atelier/db studio",
+    "seed": "pnpm --filter @atelier/db seed",
+    "import:catalog": "node scripts/import-catalog.mjs",
+    "setup": "pnpm install && pnpm import:catalog && pnpm db:generate && pnpm db:migrate && pnpm seed",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:api": "node scripts/smoke-admin.mjs",
+    "test:built-api": "node scripts/check-built-api.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "reset:password": "pnpm --filter @atelier/db reset-password"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "concurrently": "9.2.1",
+    "lighthouse": "12.8.2",
+    "playwright": "1.65.2",
+    "sharp": "0.34.4",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
