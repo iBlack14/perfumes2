@@ -150,7 +150,7 @@ export function CartView({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <aside className="border border-line bg-surface-deep/25 p-5 sm:p-7">
+        <aside className="border-t border-line pt-5 sm:pt-7 lg:sticky lg:top-24">
           <h2 className="micro text-muted">Resumen de compra</h2>
           <p className="mt-2 text-[11px] text-muted">
             {count} {count === 1 ? "producto" : "productos"} en tu selección

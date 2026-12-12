@@ -62,7 +62,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             : "border-transparent bg-surface/60 backdrop-blur-sm",
         )}
       >
-        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4 md:py-5 lg:py-3">
+          <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-2.5 md:py-3">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -75,7 +75,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             </button>
             <Link
               href="/"
-              className="group flex h-[58px] w-[58px] items-center justify-center lg:h-[68px] lg:w-[68px]"
+              className="group flex h-12 w-12 items-center justify-center lg:h-14 lg:w-14"
               aria-label={settings.brand.name}
             >
               <Image
@@ -89,7 +89,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-5 lg:gap-7 xl:gap-8 lg:flex" aria-label="Navegación principal">
+          <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Navegación principal">
             {nav.map((item) => {
               const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
               return (
@@ -97,7 +97,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                   key={item.href}
                   href={item.href}
                   className={clsx(
-                    "link-line text-[10.5px] font-semibold uppercase tracking-[0.2em] transition-colors",
+                    "link-line text-xs font-medium tracking-[0.04em] transition-colors",
                     active ? "text-ink" : "text-ink/60 hover:text-ink",
                   )}
                 >
@@ -121,7 +121,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
               aria-label={`Carrito${hydrated && count > 0 ? `, ${count} productos` : ""}`}
             >
               <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.5} />
-              <span className="hidden text-[10.5px] font-semibold uppercase tracking-[0.18em] sm:inline">
+              <span className="hidden text-xs font-medium tracking-[0.04em] sm:inline">
                 Carrito
               </span>
               {hydrated && count > 0 ? (

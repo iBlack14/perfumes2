@@ -15,13 +15,13 @@
 }
 
 :root {
-  --surface: #f3eee4;
-  --surface-deep: #e9e1d3;
-  --ink: #17140f;
-  --ink-soft: #3b352b;
-  --muted: #746b5c;
-  --accent: #a98a5b;
-  --line: rgba(23, 20, 15, 0.14);
+  --surface: #f6f5f1;
+  --surface-deep: #eeece5;
+  --ink: #24231f;
+  --ink-soft: #46443e;
+  --muted: #77746b;
+  --accent: #9b835b;
+  --line: rgba(36, 35, 31, 0.12);
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-manrope);
 }
@@ -72,61 +72,205 @@ button {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.66rem;
+  gap: 0.45rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 
 .eyebrow::before {
   content: "";
-  width: 1.75rem;
+  width: 1rem;
   height: 1px;
   background: currentColor;
   opacity: 0.55;
 }
 
 .display-xl {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(3rem, 6vw, 6rem);
-  line-height: 0.88;
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: clamp(2.4rem, 4.2vw, 4.15rem);
+  line-height: 1.02;
   letter-spacing: -0.045em;
-  font-weight: 350;
+  font-weight: 500;
   text-wrap: balance;
 }
 
 .display-lg {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2.25rem, 4vw, 4rem);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  font-weight: 350;
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 500;
   text-wrap: balance;
 }
 
 @media (min-width: 1024px) {
   .catalog-heading {
-    font-size: clamp(2.1rem, 3.2vw, 3.4rem);
+    font-size: clamp(2rem, 2.8vw, 2.9rem);
   }
 
   .product-page-title {
-    font-size: clamp(1.85rem, 2.8vw, 3rem);
+    font-size: clamp(1.8rem, 2.4vw, 2.6rem);
   }
 }
 
 .display-md {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  font-weight: 380;
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 500;
   text-wrap: balance;
 }
 
-.italic-accent {
+/* Portada de marca: contraste profundo, acento dorado y fotografía protagonista. */
+.home-hero {
+  --hero-dark: #25211c;
+  --hero-paper: #f5f0e6;
+  --hero-gold: #c7a96f;
+  background: var(--hero-dark);
+  color: var(--hero-paper);
+}
+
+.home-hero-copy {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(199, 169, 111, 0.11), transparent 42%),
+    var(--hero-dark);
+}
+
+.home-hero-kicker {
+  color: var(--hero-gold);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.home-hero-title {
+  color: var(--hero-paper);
+  font-family: var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: clamp(2.7rem, 4.4vw, 4.15rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.home-hero-title span {
+  display: block;
+  margin-top: 0.06em;
+  color: var(--hero-gold);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.12em;
   font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+}
+
+.home-hero-description {
+  color: color-mix(in srgb, var(--hero-paper) 78%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.home-hero-primary {
+  min-height: 3rem;
+  border-color: var(--hero-gold);
+  background: var(--hero-gold);
+  color: var(--hero-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.home-hero-primary:hover {
+  border-color: #d5ba87;
+  background: #d5ba87;
+}
+
+.home-hero-secondary {
+  color: color-mix(in srgb, var(--hero-paper) 82%, transparent);
+  font-size: 0.8rem;
+  text-underline-offset: 0.35rem;
+  transition: color 180ms ease;
+}
+
+.home-hero-secondary:hover {
+  color: var(--hero-paper);
+}
+
+.home-hero-note {
+  border-left: 1px solid var(--hero-gold);
+  padding-left: 0.75rem;
+  color: color-mix(in srgb, var(--hero-paper) 65%, transparent);
+  font-size: 0.72rem;
+  letter-spacing: 0.025em;
+}
+
+.home-hero-stats > div {
+  padding-left: 0.85rem;
+}
+
+.home-hero-stats > div:first-child {
+  padding-left: 0;
+}
+
+.home-hero-stats dt {
+  color: color-mix(in srgb, var(--hero-paper) 62%, transparent);
+  font-size: 0.65rem;
+}
+
+.home-hero-stats dd {
+  margin-top: 0.3rem;
+  color: var(--hero-paper);
+  font-size: 1.1rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-visual {
+  isolation: isolate;
+  background: #fff;
+}
+
+.home-hero-image-wash {
+  z-index: 0;
+  background: #fff;
+}
+
+.home-hero-image {
+  mix-blend-mode: multiply;
+}
+
+.home-hero-visual > div:nth-child(2) {
+  z-index: 1;
+}
+
+.home-hero-product-link {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  padding: 0.7rem 1rem;
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 180ms ease;
+  z-index: 2;
+}
+
+.home-hero-product-link:hover {
+  background: var(--surface);
+}
+
+.italic-accent {
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -187,7 +331,7 @@ button {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.008;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -205,8 +349,8 @@ button {
   border: 1px solid var(--ink);
   font-size: 0.72rem;
   font-weight: 650;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   line-height: 1;
   transition:
     background-color 220ms ease,
@@ -332,9 +476,7 @@ button {
 .product-frame {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
-    var(--surface-deep);
+  background: var(--surface-deep);
   aspect-ratio: 4 / 5;
 }
 
@@ -369,7 +511,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(23, 20, 15, 0.08);
+  border: 0;
   pointer-events: none;
 }
 

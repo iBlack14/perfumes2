@@ -164,7 +164,7 @@ export function CatalogExplorer({
 
   return (
     <div className="shell pb-24 lg:pb-16">
-      <div className="sticky top-[64px] z-30 -mx-1 border-y border-line bg-surface/92 px-1 py-3 backdrop-blur-md md:top-[76px]">
+      <div className="sticky top-[64px] z-30 -mx-1 border-b border-line bg-surface/95 px-1 py-2.5 md:top-[76px]">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-4">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
@@ -176,7 +176,7 @@ export function CatalogExplorer({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar fragancia o marca"
-                className="h-11 w-full border border-line bg-surface pl-10 pr-10 text-sm outline-none transition-colors focus:border-ink xl:h-10"
+                className="h-10 w-full border-b border-line bg-transparent pl-10 pr-10 text-sm outline-none transition-colors focus:border-ink"
                 aria-label="Buscar fragancias"
               />
               {search ? (

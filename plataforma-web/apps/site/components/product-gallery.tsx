@@ -11,7 +11,6 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
   return (
     <div className="space-y-3">
       <div className="product-gallery-frame relative aspect-[4/5] overflow-hidden border border-line bg-surface-deep lg:aspect-square">
-        <div className="absolute inset-5 border border-ink/[0.06]" aria-hidden />
         {gallery[active] ? (
           <Image
             src={gallery[active]}
@@ -27,9 +26,6 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
             <span className="micro text-ink/35">Imagen en preparación</span>
           </div>
         )}
-        <span className="absolute bottom-4 left-4 text-[9px] font-semibold uppercase tracking-[0.22em] text-ink/35">
-          Oasis Perfúm
-        </span>
       </div>
 
       {gallery.length > 1 ? (

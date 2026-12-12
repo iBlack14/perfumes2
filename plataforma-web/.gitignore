@@ -12,6 +12,8 @@ apps/api/uploads/
 apps/site/public/media/*
 !apps/site/public/media/products/
 !apps/site/public/media/products/**
+!apps/site/public/media/home/
+!apps/site/public/media/home/**
 test-results/
 playwright-report/
 lighthouse/

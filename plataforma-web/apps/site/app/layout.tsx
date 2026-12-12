@@ -115,7 +115,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang="es-PE" style={themeStyle} suppressHydrationWarning>
-      <body className={`${fraunces.variable} ${manrope.variable} ${cormorant.variable} grain antialiased`}>
+      <body className={`${fraunces.variable} ${manrope.variable} ${cormorant.variable} antialiased`}>
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-xs focus:uppercase focus:tracking-widest focus:text-surface"

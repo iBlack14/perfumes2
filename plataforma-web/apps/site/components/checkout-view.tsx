@@ -283,12 +283,12 @@ export function CheckoutView({ settings }: { settings: SiteSettings }) {
               </label>
             </section>
 
-          <aside className="border border-line bg-surface-deep/25 p-4 sm:p-5 lg:sticky lg:top-24">
+          <aside className="border-t border-line pt-4 sm:pt-5 lg:sticky lg:top-24 lg:border-l lg:border-t-0 lg:pl-6">
             <h2 className="micro text-muted">Tu pedido</h2>
             <ul className="mt-2 max-h-24 divide-y divide-line overflow-y-auto border-y border-line">
               {items.map((item) => (
                 <li key={item.key} className="flex items-center gap-3 py-3">
-                  <div className="relative h-14 w-12 shrink-0 overflow-hidden border border-line bg-surface-deep">
+                  <div className="relative h-14 w-12 shrink-0 overflow-hidden bg-surface-deep">
                     {item.image ? (
                       <Image
                         src={item.image}
@@ -327,16 +327,16 @@ export function CheckoutView({ settings }: { settings: SiteSettings }) {
                 </span>
               </div>
 
-              <fieldset className="mt-2 grid grid-cols-2 gap-1.5" aria-labelledby="payment-heading">
+              <fieldset className="mt-3 divide-y divide-line border-y border-line" aria-labelledby="payment-heading">
                 <legend className="sr-only">Elige un proveedor de pago</legend>
                 {PAYMENT_PROVIDERS.map((provider) => {
                   const selected = paymentProvider === provider.id;
                   return (
                     <label
                       key={provider.id}
-                      className={`flex cursor-pointer items-center gap-2 border px-2 py-1.5 transition-colors ${
-                        provider.id === "other" ? "col-span-2" : ""
-                      } ${selected ? "border-ink bg-surface-deep/60" : "border-line hover:border-ink/40"}`}
+                      className={`flex cursor-pointer items-center gap-3 py-2.5 transition-colors ${
+                        selected ? "text-ink" : "text-ink/70 hover:text-ink"
+                      }`}
                     >
                       <input
                         type="radio"
@@ -348,7 +348,7 @@ export function CheckoutView({ settings }: { settings: SiteSettings }) {
                           setPaymentProvider(provider.id);
                           setError("");
                         }}
-                        className="h-3.5 w-3.5 shrink-0 accent-[var(--ink)]"
+                        className="h-4 w-4 shrink-0 accent-[var(--accent)]"
                       />
                       <span className="min-w-0">
                         <span className="flex items-center gap-1 text-[11px] font-semibold">

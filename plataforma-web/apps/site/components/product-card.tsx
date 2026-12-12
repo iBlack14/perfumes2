@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import type { PublicProduct } from "@atelier/shared";
 import { useCart } from "@/lib/cart";
 import { formatPrice, GENDER_LABELS, productMeta } from "@/lib/format";
@@ -30,7 +30,6 @@ export function effectiveOffer(product: PublicProduct) {
 export function ProductCard({
   product,
   priority = false,
-  index,
 }: {
   product: PublicProduct;
   priority?: boolean;
@@ -102,12 +101,6 @@ export function ProductCard({
           ) : null}
         </div>
 
-        {index !== undefined ? (
-          <span className="absolute right-3 top-3 z-20 text-[10px] font-semibold tabular-nums text-ink/35">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        ) : null}
-
         {canBuy ? (
           <button
             type="button"
@@ -125,35 +118,24 @@ export function ProductCard({
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col pt-4 lg:pt-3">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-            {product.brand.name}
-          </p>
-          <span className="text-[9px] uppercase tracking-[0.14em] text-muted/80">
-            {GENDER_LABELS[product.gender]}
-          </span>
-        </div>
-
-        <h3 className="mt-1.5 font-display text-[1.02rem] leading-snug tracking-tight lg:mt-1 lg:text-[0.94rem]">
+      <div className="flex flex-1 flex-col pt-3">
+        <p className="text-[11px] text-muted">{product.brand.name}</p>
+        <h3 className="mt-1 font-display text-[1.05rem] leading-snug tracking-tight">
           <Link href={`/producto/${product.slug}`} className="transition-opacity hover:opacity-70">
             {product.name}
           </Link>
         </h3>
 
-        <p className="mt-1 line-clamp-1 text-[11px] text-muted">{productMeta(product) || "Perfumería"}</p>
-
-        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-          <p className={clsx("text-sm font-semibold", soldOut ? "text-muted" : "text-ink")}>
-            {formatPrice(offer.priceCents)}
-          </p>
-          <Link
-            href={`/producto/${product.slug}`}
-            className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-ink"
-          >
-            Ver
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
-          </Link>
+        <div className="mt-auto flex items-end justify-between gap-3 pt-2">
+          <div>
+            <p className={clsx("text-sm font-semibold", soldOut ? "text-muted" : "text-ink")}>
+              {formatPrice(offer.priceCents)}
+            </p>
+            <p className="mt-0.5 text-[10px] text-muted">
+              {GENDER_LABELS[product.gender]}
+              {productMeta(product) ? ` · ${productMeta(product)}` : ""}
+            </p>
+          </div>
         </div>
       </div>
     </article>
