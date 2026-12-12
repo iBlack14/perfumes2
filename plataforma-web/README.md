@@ -25,14 +25,16 @@ Las apps Next.js hacen proxy de `/api/*` y `/uploads/*` hacia la API interna. En
 
 1. Desde `plataforma-web`, copia `.env.example` a `.env` y cambia **`PREVIEW_SECRET`** y **`SEED_ADMIN_PASSWORD`** por valores únicos. No publiques `.env`. Verifica `SITE_ORIGIN`, `ADMIN_ORIGIN` y `ALLOWED_ORIGINS` para tus URLs reales.
 2. Ejecuta `pnpm install`.
-3. Si tienes el catálogo original en la carpeta superior `perfumes`, ejecuta `pnpm import:catalog`. Genera `packages/db/seed/products.json` y 691 imágenes WebP en `apps/site/public/media/products`. Los productos sin fotografía conservan el placeholder.
-4. Ejecuta `pnpm db:migrate` y **solo en una base nueva** `pnpm seed`.
+3. El catálogo inicial está incluido en `packages/db/seed/products.json` y sus 691 imágenes WebP en `apps/site/public/media/products`; no hace falta una carpeta externa para preparar la tienda.
+4. Ejecuta `pnpm db:generate`, `pnpm db:migrate` y **solo en una base nueva** `pnpm seed`.
 5. Ejecuta `pnpm dev`. Sitio en 3000, panel en 3001 y API en 4000.
 6. Entra en `/login` con `SEED_ADMIN_EMAIL` y la contraseña de `.env`. Configura contacto, redes y SEO desde el panel.
 
 > **Cuidado:** `pnpm seed` **borra y vuelve a crear** el contenido de todas las tablas, incluidos pedidos, usuarios y ajustes. No lo ejecutes en una instalación en uso. En producción está bloqueado salvo `SEED_ALLOW_PROD=1`; aun así exige confirmación humana y respaldo previo. La API aplica migraciones al arrancar, sin hacer seed automáticamente.
 
 PGlite es para desarrollo **con un único proceso que escribe**. Para migrar o sembrar, detén primero la API; no abras otro proceso apuntando a la misma carpeta PGlite. En servidor usa PostgreSQL real mediante `DATABASE_URL`.
+
+`pnpm import:catalog` queda disponible para volver a generar el seed desde los archivos originales del catálogo, si se tienen a mano en la carpeta superior `catalogo-fragnifique`.
 
 ## Uso del panel
 

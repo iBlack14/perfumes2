@@ -71,7 +71,7 @@ async function main() {
 
   const seedFile = path.join(projectRoot, "packages/db/seed/products.json");
   if (!existsSync(seedFile)) {
-    throw new Error("Falta packages/db/seed/products.json. Ejecuta `pnpm import:catalog`.");
+    throw new Error("Falta packages/db/seed/products.json. Restaura el archivo de catálogo incluido en el proyecto.");
   }
 
   const seedData = JSON.parse(await readFile(seedFile, "utf8")) as { products: SeedProduct[] };
