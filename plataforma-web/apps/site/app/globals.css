@@ -106,6 +106,16 @@ button {
   text-wrap: balance;
 }
 
+@media (min-width: 1024px) {
+  .catalog-heading {
+    font-size: clamp(2.1rem, 3.2vw, 3.4rem);
+  }
+
+  .product-page-title {
+    font-size: clamp(1.85rem, 2.8vw, 3rem);
+  }
+}
+
 .display-md {
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
@@ -318,6 +328,18 @@ button {
     radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
     var(--surface-deep);
   aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 1024px) {
+  .product-card .product-frame {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 850px) {
+  .product-card .product-frame {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .product-frame img {

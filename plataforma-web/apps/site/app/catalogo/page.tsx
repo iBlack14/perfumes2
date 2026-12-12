@@ -63,7 +63,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Sear
             </span>
           </div>
           <div className="mt-5 grid gap-5 md:grid-cols-[1.2fr_0.8fr] md:items-end lg:mt-3 lg:gap-4">
-            <h1 className="display-lg max-w-[14ch] lg:text-[clamp(2.1rem,3.2vw,3.4rem)]">
+            <h1 className="catalog-heading display-lg max-w-[14ch]">
               Encuentra tu <span className="italic-accent">firma.</span>
             </h1>
             <p className="lede md:pb-1 lg:text-base lg:leading-7">

@@ -62,7 +62,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             : "border-transparent bg-surface/60 backdrop-blur-sm",
         )}
       >
-        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4 lg:py-5">
+        <div className="shell grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4 md:py-5 lg:py-3">
           <div className="flex items-center gap-3">
             <button
               type="button"

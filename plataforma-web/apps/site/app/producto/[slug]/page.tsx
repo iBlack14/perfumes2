@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             {product.brand.name}
           </Link>
 
-          <h1 className="display-lg mt-3 text-[clamp(2rem,3vw,3.15rem)] lg:mt-2">{product.name}</h1>
+          <h1 className="product-page-title display-lg mt-3 lg:mt-2">{product.name}</h1>
 
           <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-muted">
             {productMeta(product) || "Perfumería"}

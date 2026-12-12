@@ -175,7 +175,7 @@ export function CatalogExplorer({
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar por fragancia, marca o familia olfativa"
+                placeholder="Buscar fragancia o marca"
                 className="h-11 w-full border border-line bg-surface pl-10 pr-10 text-sm outline-none transition-colors focus:border-ink xl:h-10"
                 aria-label="Buscar fragancias"
               />
@@ -316,7 +316,7 @@ export function CatalogExplorer({
       ) : (
         <div
           className={clsx(
-            "mt-6 grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4",
+            "catalog-grid mt-6 grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4",
             loading && products.length > 0 ? "opacity-60" : "opacity-100",
           )}
         >
@@ -340,7 +340,7 @@ export function CatalogExplorer({
       ) : null}
 
       {loading && products.length === 0 ? (
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4">
+        <div className="catalog-grid mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-y-8 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
             <div key={index} className="animate-pulse">
               <div className="aspect-[4/5] bg-surface-deep" />
