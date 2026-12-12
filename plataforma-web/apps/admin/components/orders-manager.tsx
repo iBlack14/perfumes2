@@ -25,6 +25,8 @@ type Order = {
   phone: string;
   email: string;
   note: string;
+  paymentProvider: string;
+  paymentProviderName: string;
   items: OrderLine[];
   subtotalCents: number;
   totalCents: number;
@@ -276,6 +278,14 @@ export function OrdersManager({ initialData }: { initialData: OrdersResponse }) 
                 <p className="admin-label mb-0">Correo</p>
                 <p className="mt-1 truncate text-[12.5px]">{selected.email || "—"}</p>
               </div>
+            </div>
+
+            <div className="border border-line bg-surface p-3">
+              <p className="admin-label mb-0">Método de pago elegido</p>
+              <p className="mt-1 text-[12.5px]">{selected.paymentProviderName || "Pago coordinado"}</p>
+              {selected.paymentProvider !== "coordinated" ? (
+                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted">Simulación · sin cobro</p>
+              ) : null}
             </div>
 
             <div>

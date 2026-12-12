@@ -125,6 +125,14 @@ export async function createOrder(db: Database, input: OrderInput) {
         phone: input.phone,
         email: input.email,
         note: input.note,
+        paymentProvider: input.paymentProvider,
+        paymentProviderName:
+          input.paymentProviderName ||
+          (input.paymentProvider === "culqi"
+            ? "Culqi"
+            : input.paymentProvider === "easypay"
+              ? "EasyPay"
+              : "Pago coordinado"),
         items: lines.map(({ productStock: _stock, ...line }) => line),
         subtotalCents,
         totalCents: subtotalCents,

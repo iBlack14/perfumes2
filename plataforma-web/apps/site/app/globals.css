@@ -307,6 +307,14 @@ button {
   border-color: var(--ink);
 }
 
+.field:-webkit-autofill,
+.field:-webkit-autofill:hover,
+.field:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
+
 .field-label {
   display: block;
   font-size: 0.63rem;
@@ -328,6 +336,12 @@ button {
     radial-gradient(120% 100% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
     var(--surface-deep);
   aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 1024px) and (max-height: 850px) {
+  .product-gallery-frame {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (min-width: 1024px) {

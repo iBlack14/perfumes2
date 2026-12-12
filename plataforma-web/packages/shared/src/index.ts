@@ -51,6 +51,9 @@ export type ProductStatus = z.infer<typeof productStatusSchema>;
 export const orderStatusSchema = z.enum(["pending", "confirmed", "shipped", "delivered", "cancelled"]);
 export type OrderStatus = z.infer<typeof orderStatusSchema>;
 
+export const paymentProviderSchema = z.enum(["coordinated", "culqi", "easypay", "other"]);
+export type PaymentProvider = z.infer<typeof paymentProviderSchema>;
+
 export const inquiryStatusSchema = z.enum(["new", "contacted", "closed"]);
 export type InquiryStatus = z.infer<typeof inquiryStatusSchema>;
 
@@ -406,8 +409,18 @@ export const orderInputSchema = z.object({
   phone: z.string().trim().min(6).max(30),
   email: z.string().trim().email().or(z.literal("")).default(""),
   note: z.string().trim().max(600).default(""),
+  paymentProvider: paymentProviderSchema.default("coordinated"),
+  paymentProviderName: z.string().trim().max(60).default(""),
   items: z.array(orderItemInputSchema).min(1).max(30),
   _gotcha: z.string().max(0).optional(),
+}).superRefine((value, context) => {
+  if (value.paymentProvider === "other" && value.paymentProviderName.length < 2) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["paymentProviderName"],
+      message: "Indica el nombre del proveedor de pago",
+    });
+  }
 });
 
 export type OrderInput = z.infer<typeof orderInputSchema>;

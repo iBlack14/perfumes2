@@ -43,7 +43,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
       quantity,
     });
     if (thenCheckout) {
-      router.push("/carrito");
+      router.push("/checkout");
       return;
     }
     setAdded(true);

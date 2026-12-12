@@ -213,6 +213,8 @@ export const orders = pgTable(
     phone: text("phone").notNull(),
     email: text("email").notNull().default(""),
     note: text("note").notNull().default(""),
+    paymentProvider: text("payment_provider").notNull().default("coordinated"),
+    paymentProviderName: text("payment_provider_name").notNull().default("Pago coordinado"),
     items: jsonb("items").$type<OrderLine[]>().notNull(),
     subtotalCents: integer("subtotal_cents").notNull(),
     totalCents: integer("total_cents").notNull(),

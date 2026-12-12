@@ -4,7 +4,7 @@ import { CartView } from "@/components/cart-view";
 
 export const metadata: Metadata = {
   title: "Carrito",
-  description: "Revisa tu selección y registra tu pedido.",
+  description: "Revisa los productos que elegiste y continúa con tu pedido.",
   robots: { index: false, follow: false },
 };
 

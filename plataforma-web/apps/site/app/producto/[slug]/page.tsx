@@ -92,7 +92,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
       </div>
 
-      <section className="shell grid gap-8 pb-16 pt-6 md:pb-24 lg:grid-cols-2 lg:gap-10 lg:pb-16 lg:pt-5 xl:gap-14">
+      <section className="shell grid gap-8 pb-16 pt-6 md:pb-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:pb-16 lg:pt-5 xl:gap-14">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <ProductGallery images={product.images} name={product.name} />
         </div>

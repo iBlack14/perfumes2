@@ -1,0 +1,2 @@
+ALTER TABLE "orders" ADD COLUMN "payment_provider" text DEFAULT 'coordinated' NOT NULL;--> statement-breakpoint
+ALTER TABLE "orders" ADD COLUMN "payment_provider_name" text DEFAULT 'Pago coordinado' NOT NULL;

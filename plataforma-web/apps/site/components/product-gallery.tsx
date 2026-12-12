@@ -10,7 +10,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface-deep lg:aspect-square">
+      <div className="product-gallery-frame relative aspect-[4/5] overflow-hidden border border-line bg-surface-deep lg:aspect-square">
         <div className="absolute inset-5 border border-ink/[0.06]" aria-hidden />
         {gallery[active] ? (
           <Image
